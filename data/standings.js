@@ -2,9 +2,9 @@ const STANDINGS = [
   {
     "rank": 1,
     "name": "Nam Action",
-    "pts": 252,
-    "g": 127,
-    "w": 42,
+    "pts": 255,
+    "g": 128,
+    "w": 43,
     "l": 47,
     "d": 38,
     "att": 7,
@@ -14,10 +14,10 @@ const STANDINGS = [
   {
     "rank": 2,
     "name": "Thắng Cồ",
-    "pts": 242,
-    "g": 118,
+    "pts": 243,
+    "g": 119,
     "w": 43,
-    "l": 42,
+    "l": 43,
     "d": 33,
     "att": 7,
     "pen": 2,
@@ -62,9 +62,9 @@ const STANDINGS = [
   {
     "rank": 6,
     "name": "Hải Trà Đá",
-    "pts": 206,
-    "g": 101,
-    "w": 40,
+    "pts": 209,
+    "g": 102,
+    "w": 41,
     "l": 34,
     "d": 27,
     "att": 3,
@@ -122,10 +122,10 @@ const STANDINGS = [
   {
     "rank": 11,
     "name": "Tú Xương",
-    "pts": 165,
-    "g": 89,
+    "pts": 166,
+    "g": 90,
     "w": 19,
-    "l": 38,
+    "l": 39,
     "d": 32,
     "att": 7,
     "pen": 1,
@@ -145,26 +145,26 @@ const STANDINGS = [
   },
   {
     "rank": 13,
-    "name": "Cảnh Nấm",
-    "pts": 150,
-    "g": 75,
-    "w": 30,
-    "l": 30,
-    "d": 15,
-    "att": 0,
-    "pen": 0,
-    "status": "Không đá"
-  },
-  {
-    "rank": 14,
     "name": "Bình Booong",
-    "pts": 148,
-    "g": 71,
-    "w": 32,
+    "pts": 151,
+    "g": 72,
+    "w": 33,
     "l": 26,
     "d": 13,
     "att": 1,
     "pen": 1,
+    "status": "Không đá"
+  },
+  {
+    "rank": 14,
+    "name": "Cảnh Nấm",
+    "pts": 151,
+    "g": 76,
+    "w": 30,
+    "l": 31,
+    "d": 15,
+    "att": 0,
+    "pen": 0,
     "status": "Không đá"
   },
   {
@@ -206,9 +206,9 @@ const STANDINGS = [
   {
     "rank": 18,
     "name": "Nam Cao",
-    "pts": 137,
-    "g": 74,
-    "w": 24,
+    "pts": 140,
+    "g": 75,
+    "w": 25,
     "l": 34,
     "d": 16,
     "att": 1,
@@ -217,6 +217,18 @@ const STANDINGS = [
   },
   {
     "rank": 19,
+    "name": "Giang Toán",
+    "pts": 138,
+    "g": 76,
+    "w": 23,
+    "l": 34,
+    "d": 19,
+    "att": 0,
+    "pen": 3,
+    "status": "Không đá"
+  },
+  {
+    "rank": 20,
     "name": "Oanh Còi",
     "pts": 136,
     "g": 62,
@@ -225,18 +237,6 @@ const STANDINGS = [
     "d": 13,
     "att": 1,
     "pen": 0,
-    "status": "Không đá"
-  },
-  {
-    "rank": 20,
-    "name": "Giang Toán",
-    "pts": 135,
-    "g": 75,
-    "w": 22,
-    "l": 34,
-    "d": 19,
-    "att": 0,
-    "pen": 3,
     "status": "Không đá"
   },
   {
@@ -290,10 +290,10 @@ const STANDINGS = [
   {
     "rank": 25,
     "name": "Bằng Chấy",
-    "pts": 110,
-    "g": 64,
+    "pts": 111,
+    "g": 65,
     "w": 18,
-    "l": 36,
+    "l": 37,
     "d": 10,
     "att": 0,
     "pen": 0,
@@ -326,10 +326,10 @@ const STANDINGS = [
   {
     "rank": 28,
     "name": "Hợp Tô",
-    "pts": 104,
-    "g": 55,
+    "pts": 105,
+    "g": 56,
     "w": 20,
-    "l": 26,
+    "l": 27,
     "d": 9,
     "att": 0,
     "pen": 0,
@@ -337,6 +337,18 @@ const STANDINGS = [
   },
   {
     "rank": 29,
+    "name": "Thuần Lùn",
+    "pts": 103,
+    "g": 53,
+    "w": 22,
+    "l": 22,
+    "d": 9,
+    "att": 0,
+    "pen": 3,
+    "status": "Không đá"
+  },
+  {
+    "rank": 30,
     "name": "Đoàn",
     "pts": 102,
     "g": 47,
@@ -348,23 +360,11 @@ const STANDINGS = [
     "status": "Không đá"
   },
   {
-    "rank": 30,
-    "name": "Thuần Lùn",
-    "pts": 102,
-    "g": 52,
-    "w": 22,
-    "l": 21,
-    "d": 9,
-    "att": 0,
-    "pen": 3,
-    "status": "Không đá"
-  },
-  {
     "rank": 31,
     "name": "Hồ Cu",
-    "pts": 99,
-    "g": 55,
-    "w": 18,
+    "pts": 102,
+    "g": 56,
+    "w": 19,
     "l": 28,
     "d": 9,
     "att": 1,
@@ -398,9 +398,9 @@ const STANDINGS = [
   {
     "rank": 34,
     "name": "Đạt 1 Phít",
-    "pts": 91,
-    "g": 46,
-    "w": 20,
+    "pts": 94,
+    "g": 47,
+    "w": 21,
     "l": 21,
     "d": 5,
     "att": 0,
@@ -409,26 +409,26 @@ const STANDINGS = [
   },
   {
     "rank": 35,
-    "name": "Khá Bảnh",
-    "pts": 89,
-    "g": 44,
-    "w": 18,
-    "l": 18,
-    "d": 8,
-    "att": 1,
-    "pen": 0,
-    "status": "Không đá"
-  },
-  {
-    "rank": 36,
     "name": "Ninh Cuội",
-    "pts": 88,
-    "g": 41,
-    "w": 15,
+    "pts": 91,
+    "g": 42,
+    "w": 16,
     "l": 13,
     "d": 13,
     "att": 7,
     "pen": 3,
+    "status": "Không đá"
+  },
+  {
+    "rank": 36,
+    "name": "Khá Bảnh",
+    "pts": 90,
+    "g": 45,
+    "w": 18,
+    "l": 19,
+    "d": 8,
+    "att": 1,
+    "pen": 0,
     "status": "Không đá"
   },
   {
@@ -493,6 +493,18 @@ const STANDINGS = [
   },
   {
     "rank": 42,
+    "name": "Cương Quý",
+    "pts": 68,
+    "g": 36,
+    "w": 11,
+    "l": 14,
+    "d": 11,
+    "att": 0,
+    "pen": 1,
+    "status": "Không đá"
+  },
+  {
+    "rank": 43,
     "name": "Thụy",
     "pts": 68,
     "g": 36,
@@ -501,18 +513,6 @@ const STANDINGS = [
     "d": 12,
     "att": 0,
     "pen": 0,
-    "status": "Không đá"
-  },
-  {
-    "rank": 43,
-    "name": "Cương Quý",
-    "pts": 67,
-    "g": 35,
-    "w": 11,
-    "l": 13,
-    "d": 11,
-    "att": 0,
-    "pen": 1,
     "status": "Không đá"
   },
   {
@@ -541,6 +541,18 @@ const STANDINGS = [
   },
   {
     "rank": 46,
+    "name": "Phát 88",
+    "pts": 66,
+    "g": 28,
+    "w": 18,
+    "l": 8,
+    "d": 2,
+    "att": 0,
+    "pen": 0,
+    "status": "Không đá"
+  },
+  {
+    "rank": 47,
     "name": "Thảo mỏ lết",
     "pts": 66,
     "g": 33,
@@ -552,7 +564,7 @@ const STANDINGS = [
     "status": "Không đá"
   },
   {
-    "rank": 47,
+    "rank": 48,
     "name": "Lê Trung",
     "pts": 64,
     "g": 33,
@@ -561,18 +573,6 @@ const STANDINGS = [
     "d": 11,
     "att": 0,
     "pen": 2,
-    "status": "Không đá"
-  },
-  {
-    "rank": 48,
-    "name": "Phát 88",
-    "pts": 63,
-    "g": 27,
-    "w": 17,
-    "l": 8,
-    "d": 2,
-    "att": 0,
-    "pen": 0,
     "status": "Không đá"
   },
   {
@@ -696,7 +696,19 @@ const STANDINGS = [
     "status": "Không đá"
   },
   {
+    "name": "Văn Hải",
     "rank": 59,
+    "pts": 28,
+    "g": 18,
+    "w": 1,
+    "l": 10,
+    "d": 7,
+    "att": 1,
+    "pen": 0,
+    "status": "Không đá"
+  },
+  {
+    "rank": 60,
     "name": "Hiếu Phùng",
     "pts": 27,
     "g": 15,
@@ -704,18 +716,6 @@ const STANDINGS = [
     "l": 7,
     "d": 4,
     "att": 0,
-    "pen": 0,
-    "status": "Không đá"
-  },
-  {
-    "name": "Văn Hải",
-    "rank": 60,
-    "pts": 27,
-    "g": 17,
-    "w": 1,
-    "l": 9,
-    "d": 7,
-    "att": 1,
     "pen": 0,
     "status": "Không đá"
   },
