@@ -1,11 +1,15 @@
-// wrangler.jsonc — FC ĂN SÁNG
-// Pages project, static assets ở root repo, backend ở /functions.
+// wrangler.jsonc — FC ĂN SÁNG (Cloudflare Worker + static assets + D1)
+// Static assets: toàn bộ root repo, loại backend/docs qua .assetsignore
 // QUAN TRỌNG: database_id phải điền ID thật sau khi chạy `npx wrangler d1 create fc-an-sang-db`
-// KHÔNG invent ID.
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fc-an-sang",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-01",
-  "pages_build_output_dir": ".",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
   "d1_databases": [
     {
       "binding": "DB",
@@ -14,6 +18,6 @@
     }
   ],
   "vars": {
-    "ENV": "local"
+    "ENV": "production"
   }
 }

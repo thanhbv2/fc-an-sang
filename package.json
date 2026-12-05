@@ -5,14 +5,14 @@
   "type": "module",
   "description": "FC Ăn Sáng — Cloudflare Pages + Functions + D1",
   "scripts": {
-    "dev": "wrangler pages dev . --compatibility-date=2026-12-01",
+    "dev": "wrangler dev",
     "db:migrate:local": "wrangler d1 migrations apply fc-an-sang-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply fc-an-sang-db --remote",
     "db:create": "wrangler d1 create fc-an-sang-db",
     "db:studio:local": "wrangler d1 execute fc-an-sang-db --local --command",
     "import:legacy": "node scripts/import-legacy-data.mjs",
     "test": "vitest --run",
-    "deploy": "wrangler pages deploy ."
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261201.0",

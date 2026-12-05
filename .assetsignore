@@ -1,0 +1,25 @@
+# Loại khỏi static assets upload (Workers)
+node_modules
+.wrangler
+.github
+.git
+docs
+functions
+migrations
+scripts
+src
+tests
+public
+package.json
+package-lock.json
+tsconfig.json
+drizzle.config.ts
+wrangler.jsonc
+.dev.vars
+.dev.vars.example
+.gitignore
+.assetsignore
+README.md
+.DS_Store
+*.log
+*.md
