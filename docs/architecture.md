@@ -72,25 +72,22 @@ Tên cầu thủ nối 2 dataset bằng **chuỗi tên thường (không ID)**, 
 - Tailwind CDN (production warning), nhưng giữ nguyên theo yêu cầu bảo toàn UI.
 - Không có tests, không có package.json.
 
-## 3. Kiến trúc đích (Cloudflare Free Tier)
+## 3. Kiến trúc đích (Cloudflare Free Tier) — ĐÃ TRIỂN KHAI
 
 ```
-┌────────────────────────────────────────────────────┐
-│ Cloudflare Pages                                     │
-│  ┌──────────────────────────┐  ┌─────────────────┐ │
-│  │ Static assets (giữ nguyên)│  │ Pages Functions  │ │
-│  │ index/player/matches/admin│  │ /functions/api/* │ │
-│  │ data/ (fallback) images/ │  │  ├── auth        │ │
-│  └──────────────────────────┘  │  ├── players     │ │
-│                                │  ├── matches      │ │
-│                                │  └── standings    │ │
-│  ┌───────────────────────────────────────────────┐ │
-│  │ D1 (SQLite)  ◄── Drizzle ORM, migrations      │ │
-│  └───────────────────────────────────────────────┘ │
-│  KV (session store) — tuỳ chọn, xem §5             │
-└────────────────────────────────────────────────────┘
-GitHub integration: push main → auto deploy
+┌──────────────────────────────────────────────────────┐
+│ Cloudflare Worker "fc-an-sang" (workers.dev)          │
+│  • Static assets: toàn bộ root repo (loại backend     │
+│    qua .assetsignore) — index/player/matches/admin     │
+│  • src/worker.ts: router /api/* + ASSETS fallback     │
+│  • D1 "fc-an-sang-db" (0e45c55e-...) binding DB       │
+│  • Deploy: GitHub integration (push main → build)     │
+└──────────────────────────────────────────────────────┘
 ```
+
+Ghi chú: dự án đã chuyển từ mô hình "Pages + Pages Functions" (bị build system mới
+bỏ hỗ trợ cho `pages_build_output_dir`) sang **Worker + static assets** — cùng
+hiệu quả, cùng giá free tier, và là chuẩn Cloudflare hiện tại.
 
 ### 3.1. Frontend (bảo toàn)
 
@@ -98,10 +95,10 @@ GitHub integration: push main → auto deploy
 - Thay `<script src="data/standings.js">` + `data/matches.js` bằng **data loader** async gọi API, gán vào `window.STANDINGS` / `window.MATCHES` rồi chạy các script render hiện tại (đúng nguyên tắc "không rewrite"). Với API fail → fallback về file static cũ (chống downtime).
 - API base: cùng origin `/api/...`, không cần CORS.
 
-### 3.2. Backend — Pages Functions
+### 3.2. Backend — Worker router (`src/worker.ts`)
 
-- `functions/api/[[route]].ts` hoặc cấu trúc thư mục per-endpoint (khuyến nghị per-file cho rõ ràng).
-- Middleware chain: JSON parse → validate (zod-lite / validator tự viết, không nặng dependency) → auth (cookie session) → handler → error envelope thống nhất.
+- Bảng route đăng ký trong `src/worker.ts`, handler mỗi endpoint ở `src/api/*.ts`.
+- Middleware: JSON parse → validate (validators tự viết) → auth (cookie session) → handler → error envelope thống nhất.
 - Toàn bộ query D1 qua **prepared statements**.
 
 ### 3.3. Database — D1
