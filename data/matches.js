@@ -3,6 +3,50 @@
 
 var MATCHES = [
   {
+    "id": "match-1796461571062",
+    "date": "2026-12-04",
+    "team1": {
+      "players": [
+        "Thắng Cồ",
+        "Ninh Cuội",
+        "Kiên Y Tá",
+        "Mạnh Nát",
+        "Anh Hoàng",
+        "Tuấn Tú",
+        "Sang New",
+        "Nam Action",
+        "Thuần Lùn",
+        "Hồ Cu",
+        "Hợp Tô",
+        "Bình Booong",
+        "Hải Trà Đá",
+        "Ronaldo Trần",
+        "Tiến Vũ"
+      ]
+    },
+    "team2": {
+      "players": [
+        "Tùng Lùn",
+        "Giang Toán",
+        "Quảng Nổ",
+        "Nam Cao",
+        "Long Xavi",
+        "Đoàn",
+        "Hải Hói",
+        "Đạt 09",
+        "Thành Rocket",
+        "Khá Bảnh",
+        "Đại Du",
+        "Luân Răng",
+        "Tú Xương",
+        "Công Trang",
+        "Quân Phan"
+      ]
+    },
+    "result": "DRAW",
+    "note": ""
+  },
+  {
     "id": "match-1796461421220",
     "date": "2026-12-05",
     "team1": {
