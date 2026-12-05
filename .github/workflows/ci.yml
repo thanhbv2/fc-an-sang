@@ -22,8 +22,14 @@ jobs:
       - name: Apply migrations to local D1
         run: |
           npx wrangler --version
-          npx wrangler d1 migrations apply fc-an-sang-db --local 2>&1 | tee /tmp/migrate.log
-          grep -qi "error" /tmp/migrate.log && exit 1 || true
+          # workaround: 'd1 migrations apply' bị lỗi trong CI (workers-sdk#3598)
+          # dùng d1 execute --file + tự quản bảng d1_migrations
+          npx wrangler d1 execute fc-an-sang-db --local --command "CREATE TABLE IF NOT EXISTS d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, applied_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now')));"
+          npx wrangler d1 execute fc-an-sang-db --local --file migrations/0001_init.sql
+          npx wrangler d1 execute fc-an-sang-db --local --file migrations/0002_seed_data.sql
+          npx wrangler d1 execute fc-an-sang-db --local --command "INSERT INTO d1_migrations (name) VALUES ('0001_init.sql');"
+          npx wrangler d1 execute fc-an-sang-db --local --command "INSERT INTO d1_migrations (name) VALUES ('0002_seed_data.sql');"
+          npx wrangler d1 execute fc-an-sang-db --local --command "SELECT COUNT(*) AS players FROM players" --json
       - name: Smoke test (Pages Functions + D1)
         run: |
           npx wrangler pages dev . --port 8788 &
