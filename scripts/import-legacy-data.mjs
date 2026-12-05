@@ -125,7 +125,7 @@ out.push('-- Nguồn: data/standings.js + data/matches.js — ĐỪNG SỬA TAY.
 out.push(`-- Sinh lúc: ${new Date().toISOString()}`);
 out.push('');
 out.push('PRAGMA foreign_keys = ON;');
-out.push('BEGIN TRANSACTION;');
+out.push('-- D1 execute --file chạy batch transactional ngầm, không dùng BEGIN/COMMIT');
 out.push('');
 
 out.push('-- Players');
@@ -184,7 +184,6 @@ for (const m of MATCHES) {
   }
 }
 out.push('');
-out.push('COMMIT;');
 
 fs.writeFileSync(path.join(ROOT, 'migrations', '0002_seed_data.sql'), out.join('\n') + '\n');
 

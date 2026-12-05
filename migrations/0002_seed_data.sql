@@ -1,9 +1,9 @@
 -- 0002_seed_data.sql — SINH TỰ ĐỘNG bởi scripts/import-legacy-data.mjs
 -- Nguồn: data/standings.js + data/matches.js — ĐỪNG SỬA TAY.
--- Sinh lúc: 2026-12-05T09:59:29.567Z
+-- Sinh lúc: 2026-12-05T13:24:48.002Z
 
 PRAGMA foreign_keys = ON;
-BEGIN TRANSACTION;
+-- D1 execute --file chạy batch transactional ngầm, không dùng BEGIN/COMMIT
 
 -- Players
 INSERT INTO players (id, name, slug, status, pts, g, w, l, d, att, pen, is_guest) VALUES (1, 'Nam Action', 'nam-action', 'Không đá', 259, 130, 43, 48, 39, 8, 4, 0);
@@ -2943,4 +2943,3 @@ INSERT INTO match_players (match_id, player_id, team) VALUES ('match-17829936000
 INSERT INTO match_players (match_id, player_id, team) VALUES ('match-1782993600000', 25, 2);
 INSERT INTO match_players (match_id, player_id, team) VALUES ('match-1782993600000', 36, 2);
 
-COMMIT;
