@@ -1,0 +1,19 @@
+// wrangler.jsonc — FC ĂN SÁNG
+// Pages project, static assets ở root repo, backend ở /functions.
+// QUAN TRỌNG: database_id phải điền ID thật sau khi chạy `npx wrangler d1 create fc-an-sang-db`
+// KHÔNG invent ID.
+{
+  "name": "fc-an-sang",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fc-an-sang-db",
+      "database_id": "PLACEHOLDER-RUN-wrangler-d1-create-THEN-FILL"
+    }
+  ],
+  "vars": {
+    "ENV": "local"
+  }
+}

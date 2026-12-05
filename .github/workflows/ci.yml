@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Apply migrations to local D1
+        run: npx wrangler d1 migrations apply fc-an-sang-db --local
+      - name: Smoke test (Pages Functions + D1)
+        run: |
+          npx wrangler pages dev . --port 8788 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8788/api/health; then break; fi
+            sleep 2
+          done
+          curl -sf http://localhost:8788/api/health | tee /tmp/health.json
+          grep -q '"players":' /tmp/health.json
+          curl -sf http://localhost:8788/index.html | grep -q 'FC'
+      - name: Unit tests
+        run: npm test --if-present

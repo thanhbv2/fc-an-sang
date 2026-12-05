@@ -1,0 +1,3 @@
+# Copy thành .dev.vars (không commit) — biến môi trường local cho wrangler pages dev
+SESSION_SECRET=dev-only-change-me-32-chars-random
+ADMIN_INIT_TOKEN=dev-init-token-change-me
