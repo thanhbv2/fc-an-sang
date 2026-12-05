@@ -38,5 +38,5 @@ jobs:
           curl -sf http://localhost:8787/api/health | tee /tmp/health.json
           grep -q '"players":' /tmp/health.json
           grep -q '"db":"ok"' /tmp/health.json
-          curl -sf http://localhost:8787/index.html | grep -q 'FC'
-          curl -sf http://localhost:8787/data/standings.js | grep -q 'STANDINGS'
+          curl -sfL http://localhost:8787/index.html | grep -q 'FC'
+          curl -sfL http://localhost:8787/data/standings.js | grep -q 'STANDINGS'
