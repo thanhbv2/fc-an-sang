@@ -47,6 +47,34 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
-// ── Route registration (health) ─────────────────────────────────────────
+// ── Route registration ───────────────────────────────────────────────────
 import { healthHandler } from './api/health';
+import { standingsHandler } from './api/standings';
+import { matchesListHandler, matchDetailHandler } from './api/matches';
+import { playerDetailHandler } from './api/players';
+import { loginHandler, logoutHandler, meHandler, initHandler } from './api/auth';
+import { createMatchHandler, updateMatchHandler, deleteMatchHandler } from './api/admin-matches';
+import {
+  createPlayerHandler, updatePlayerHandler, deletePlayerHandler, bulkAttHandler, summaryHandler,
+} from './api/admin-players';
+
 route('/api/health', 'GET', healthHandler);
+// public
+route('/api/standings', 'GET', standingsHandler);
+route('/api/matches', 'GET', matchesListHandler);
+route('/api/matches/([a-zA-Z0-9_-]+)', 'GET', matchDetailHandler);
+route('/api/players/([a-z0-9-]+)', 'GET', playerDetailHandler);
+// auth
+route('/api/auth/login', 'POST', loginHandler);
+route('/api/auth/logout', 'POST', logoutHandler);
+route('/api/auth/me', 'GET', meHandler);
+route('/api/admin/init', 'POST', initHandler);
+// admin (require auth trong handler)
+route('/api/admin/matches', 'POST', createMatchHandler);
+route('/api/admin/matches/([a-zA-Z0-9_-]+)', 'PUT', updateMatchHandler);
+route('/api/admin/matches/([a-zA-Z0-9_-]+)', 'DELETE', deleteMatchHandler);
+route('/api/admin/players', 'POST', createPlayerHandler);
+route('/api/admin/players/bulk-att', 'POST', bulkAttHandler); // đăng ký TRƯỚC pattern :id
+route('/api/admin/players/([0-9]+)', 'PUT', updatePlayerHandler);
+route('/api/admin/players/([0-9]+)', 'DELETE', deletePlayerHandler);
+route('/api/admin/summary', 'GET', summaryHandler);
