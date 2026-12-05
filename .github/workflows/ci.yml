@@ -24,7 +24,8 @@ jobs:
         run: npx wrangler deploy --dry-run 2>&1 | tail -20
       - name: Prepare local D1 (qua binding DB, không cần auth)
         run: |
-          npx wrangler d1 execute DB --local --command "SELECT 1" --json
+          npx wrangler d1 execute DB --local --command "SELECT 1" --log-level debug 2>&1 | head -60
+          echo "---- exit: ${PIPESTATUS[0]}"
       - name: Apply migrations to local D1
         run: |
           npx wrangler d1 execute DB --local --file migrations/0001_init.sql
