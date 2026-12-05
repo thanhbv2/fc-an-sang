@@ -22,13 +22,13 @@ jobs:
       - name: Validate wrangler config (non-blocking — dry-run cần auth)
         continue-on-error: true
         run: npx wrangler deploy --dry-run 2>&1 | tail -20
-      - name: Prepare local D1
+      - name: Prepare local D1 (qua binding DB, không cần auth)
         run: |
-          npx wrangler d1 execute fc-an-sang-db --local --command "SELECT 1"
+          npx wrangler d1 execute DB --local --command "SELECT 1" --json
       - name: Apply migrations to local D1
         run: |
-          npx wrangler d1 execute fc-an-sang-db --local --file migrations/0001_init.sql
-          npx wrangler d1 execute fc-an-sang-db --local --file migrations/0002_seed_data.sql
+          npx wrangler d1 execute DB --local --file migrations/0001_init.sql
+          npx wrangler d1 execute DB --local --file migrations/0002_seed_data.sql
       - name: Smoke test (Worker + static assets + D1)
         run: |
           npx wrangler dev --port 8787 &
