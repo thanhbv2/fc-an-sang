@@ -4,14 +4,15 @@ import type { Handler } from '../worker';
 
 export const standingsHandler: Handler = async (_req, env: Env) => {
   const { results } = await env.DB.prepare(
-    `SELECT name, slug, status, pts, g, w, l, d, att, pen
+    `SELECT id, name, slug, status, pts, g, w, l, d, att, pen
        FROM players
       WHERE is_guest = 0
       ORDER BY pts DESC, w DESC, g DESC, name ASC`
-  ).all<{ name: string; slug: string; status: string; pts: number; g: number; w: number; l: number; d: number; att: number; pen: number }>();
+  ).all<{ id: number; name: string; slug: string; status: string; pts: number; g: number; w: number; l: number; d: number; att: number; pen: number }>();
 
-  // Shape khớp 100% STANDINGS cũ (kèm rank tính động)
+  // Shape khớp STANDINGS cũ (kèm rank tính động) + id/slug cho admin
   const players = (results ?? []).map((p, i) => ({
+    id: p.id,
     rank: i + 1,
     name: p.name,
     slug: p.slug,

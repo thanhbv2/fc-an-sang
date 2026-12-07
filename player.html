@@ -125,11 +125,11 @@ body{font-family:"Hanken Grotesk",sans-serif;background:#f7f9fb;color:#191c1e}
   </div>
 </footer>
 
-<script src="data/standings.js"></script>
-<script src="data/matches.js"></script>
+<script src="js/data-loader.js"></script>
 <script>
 function slug(n){return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 
+function bootPlayer(){
 const id=new URLSearchParams(location.search).get('id');
 const idx=STANDINGS.findIndex(p=>slug(p.name)===id);
 
@@ -227,6 +227,8 @@ if(idx===-1){
   }
   renderTimeline(p.name);
 }
+}
+loadData(bootPlayer);
 </script>
 </body>
 </html>

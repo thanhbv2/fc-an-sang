@@ -101,7 +101,7 @@ body{font-family:"Hanken Grotesk",sans-serif;background:#f7f9fb;color:#191c1e;ma
   <a href="https://www.facebook.com/share/g/1LPt3kkL61/?mibextid=wwXIfr" target="_blank"><span class="material-symbols-outlined">thumb_up</span>Facebook</a>
 </nav>
 
-<script src="data/matches.js"></script>
+<script src="js/data-loader.js"></script>
 <script>
 function fmtDate(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
 
@@ -137,6 +137,7 @@ function teamBadge(r,side){
   return win?'<span class="badge-win">THẮNG 🏆</span>':'<span class="badge-lose">THUA</span>';
 }
 
+function bootMatches(){
 var matches=(MATCHES||[]).map(normalizeMatch);
 var byDate={};
 matches.forEach(function(m){if(!byDate[m.date])byDate[m.date]=[];byDate[m.date].push(m);});
@@ -217,6 +218,8 @@ dates.forEach(function(date){
 });
 
 document.getElementById('matches-container').innerHTML=html;
+}
+loadData(bootMatches);
 </script>
 </body>
 </html>

@@ -274,8 +274,7 @@ tbody tr:hover td{background:rgba(255,140,0,.04)}
   <a href="https://www.youtube.com/@fcansang" target="_blank"><span class="material-symbols-outlined">smart_display</span>YouTube</a>
   <a href="https://www.facebook.com/share/g/1LPt3kkL61/?mibextid=wwXIfr" target="_blank"><span class="material-symbols-outlined">thumb_up</span>Facebook</a>
 </nav>
-<script src="data/standings.js"></script>
-<script src="data/matches.js"></script>
+<script src="js/data-loader.js"></script>
 <script>
 var cf='all', cs='', sortCol='pts', sortDir=-1;
 
@@ -374,6 +373,8 @@ function filterStatus(f){
 
 document.getElementById('search').addEventListener('input',function(e){cs=e.target.value;render();});
 
+// ── BOOT (chạy sau khi có dữ liệu) ─────────────────────────────────────
+function bootIndex(){
 var leader=STANDINGS[0];
 var playing=STANDINGS.filter(function(p){return p.status!=='Không đá';}).length;
 var totalMatches = (typeof MATCHES !== 'undefined' && Array.isArray(MATCHES)) ? MATCHES.length : 0;
@@ -499,6 +500,7 @@ render();
   renderStreakList('streak-loss-list', lossStreaks, false);
 })();
 // ── END STREAK ─────────────────────────────────────────────────────────
+}
 </script>
 <script>
 // ── PLAYER OF THE MONTH ────────────────────────────────────────────────
@@ -523,6 +525,7 @@ function switchTab(tab) {
 }
 
 // ── TOP OF MONTH ENGINE ─────────────────────────────────────────────────
+function bootTOM(){
 (function() {
   if (typeof MATCHES === 'undefined' || !MATCHES.length) return;
 
@@ -763,7 +766,13 @@ function switchTab(tab) {
       + '</div>';
   })();
   })();
+}
 // ── END TOP OF MONTH ────────────────────────────────────────────────────
+
+loadData(function(){
+  bootIndex();
+  bootTOM();
+});
 </script>
 </body>
 </html>
