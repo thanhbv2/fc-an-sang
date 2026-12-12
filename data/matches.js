@@ -3,6 +3,42 @@
 
 var MATCHES = [
   {
+    "id": "match-1797073483221",
+    "date": "2026-12-12",
+    "team1": {
+      "players": [
+        "Thắng Cồ",
+        "Hải Trà Đá",
+        "Tú Xương",
+        "Đạt 1 Phít",
+        "Tùng Lùn",
+        "Mạnh Nát",
+        "Kiên Y Tá",
+        "Đạt 09",
+        "Long Xavi",
+        "Phong Dẹo",
+        "Sang New"
+      ]
+    },
+    "team2": {
+      "players": [
+        "Quân Phan",
+        "Anh Hoàng",
+        "Phát 88",
+        "Thiệu Béo",
+        "Hoàng Royal",
+        "Oanh Còi",
+        "Hải Hói",
+        "Hồ Cu",
+        "Giang Toán",
+        "Đoàn",
+        "Nam Action"
+      ]
+    },
+    "result": "D2_WIN",
+    "note": ""
+  },
+  {
     "id": "match-1797072714293",
     "date": "2026-12-11",
     "team1": {
