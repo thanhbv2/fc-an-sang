@@ -3,6 +3,34 @@
 
 var MATCHES = [
   {
+    "id": "match-1797072714293",
+    "date": "2026-12-11",
+    "team1": {
+      "players": [
+        "Thắng Cồ",
+        "Quân Phan",
+        "Anh Hoàng",
+        "Long Xavi",
+        "Công Trang",
+        "Hải Trà Đá",
+        "Nam Cao"
+      ]
+    },
+    "team2": {
+      "players": [
+        "Nam Action",
+        "Mạnh Nát",
+        "Thiệu Béo",
+        "Hoàng Royal",
+        "Quảng Nổ",
+        "Bình Booong",
+        "Dương"
+      ]
+    },
+    "result": "DRAW",
+    "note": ""
+  },
+  {
     "id": "match-1797072084730",
     "date": "2026-12-08",
     "team1": {
