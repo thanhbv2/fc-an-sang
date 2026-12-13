@@ -242,11 +242,11 @@ const STANDINGS = [
   {
     "rank": 21,
     "name": "Sang New",
-    "pts": 143,
+    "pts": 141,
     "g": 66,
     "w": 29,
     "l": 19,
-    "d": 18,
+    "d": 17,
     "att": 4,
     "pen": 3,
     "status": "Không đá"
@@ -266,11 +266,11 @@ const STANDINGS = [
   {
     "rank": 23,
     "name": "Mạnh Nát",
-    "pts": 131,
+    "pts": 129,
     "g": 64,
     "w": 28,
     "l": 24,
-    "d": 12,
+    "d": 11,
     "att": 0,
     "pen": 1,
     "status": "Không đá"
@@ -338,11 +338,11 @@ const STANDINGS = [
   {
     "rank": 29,
     "name": "Hải Hói",
-    "pts": 109,
+    "pts": 107,
     "g": 55,
     "w": 24,
     "l": 23,
-    "d": 8,
+    "d": 7,
     "att": 0,
     "pen": 2,
     "status": "Không đá"
@@ -494,11 +494,11 @@ const STANDINGS = [
   {
     "rank": 42,
     "name": "Phát 88",
-    "pts": 73,
+    "pts": 71,
     "g": 31,
     "w": 20,
     "l": 9,
-    "d": 2,
+    "d": 1,
     "att": 0,
     "pen": 0,
     "status": "Không đá"

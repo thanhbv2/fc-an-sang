@@ -60,23 +60,21 @@ var MATCHES = [
         "Kiên Y Tá",
         "Đạt 09",
         "Long Xavi",
-        "Phong Dẹo",
-        "Sang New"
+        "Phong Dẹo"
       ]
     },
     "team2": {
       "players": [
         "Quân Phan",
         "Anh Hoàng",
-        "Phát 88",
         "Thiệu Béo",
         "Hoàng Royal",
         "Oanh Còi",
-        "Hải Hói",
         "Hồ Cu",
         "Giang Toán",
         "Đoàn",
-        "Nam Action"
+        "Nam Action",
+        "Phú Hộ",
       ]
     },
     "result": "D2_WIN",
