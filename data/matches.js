@@ -20,7 +20,8 @@ var MATCHES = [
         "Hải Trà Đá",
         "Thắng Tóc",
         "Công Trang",
-        "Hiếu Chu"
+        "Hiếu Chu",
+        "Giang Toán"
       ]
     },
     "team2": {
@@ -37,7 +38,8 @@ var MATCHES = [
         "Anh Hoàng",
         "Thắng Cồ",
         "Quân Phan",
-        "Bình Booong"
+        "Bình Booong",
+        "Oanh Còi"
       ]
     },
     "result": "D2_WIN",
